@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>login-here</title>
+    <link rel="stylesheet" href="style.css">
+	<!-- <script src="auth.js"></script> -->
+</head>
+<body>
+    <div id="container" class="container">
+		<!-- FORM SECTION -->
+		<div class="row">
+			<!-- SIGN UP -->
+			<div class="col align-items-center flex-col sign-up">
+				<div class="form-wrapper align-items-center">
+					<div class="form sign-up">
+						<div class="input-group">
+							<i class='bx bxs-user'></i>
+							<input type="text"  id="signup-name" placeholder="Username">
+						</div>
+						<div class="input-group">
+							<i class='bx bx-mail-send'></i>
+							<input type="email"   id="signup-email" placeholder="Email">
+						</div>
+						<div class="input-group">
+							<i class='bx bxs-lock-alt'></i>
+							<input type="password" id="signup-password"  placeholder="Password">
+						</div>
+						<div class="input-group">
+							<i class='bx bxs-lock-alt'></i>
+							<input type="password" id="signup-confirm" placeholder="Confirm password">
+						</div>
+						<!-- <button  id="signup-btn">
+							Sign up
+						</button> --> <button type="button" id="signup-btn">Sign up</button>
+
+						<p>
+							<span>
+								Already have an account?
+							</span>
+							<!-- <b onclick="toggle()" class="pointer">
+								Sign in here
+							</b> -->
+
+							<b id="go-login" class="pointer">
+								Sign in here
+							</b>
+
+						</p>
+					</div>
+				</div>
+			
+			</div>
+			<!-- END SIGN UP -->
+			<!-- SIGN IN -->
+			<div class="col align-items-center flex-col sign-in">
+				<div class="form-wrapper align-items-center">
+					<div class="form sign-in">
+						<div class="input-group">
+							<i class='bx bxs-user'></i>
+							<input type="text"  id="login-email"placeholder="email">
+						</div>
+						<div class="input-group">
+							<i class='bx bxs-lock-alt'></i>
+							<input type="password" id="login-password" placeholder="Password">
+						</div>
+						<!-- <button id="signup-btn">
+							Sign in
+						</button > -->   <button type="button" id="login-btn">Sign in</button>
+
+						<p>
+							<b>
+								Forgot password?
+							</b>
+						</p>
+						<p>
+							<span>
+								Don't have an account?
+							</span>
+							<!-- <b onclick="toggle()" class="pointer">
+								Sign up here
+							</b> -->
+
+							<b id="go-signup" class="pointer">
+								Sign up here
+							</b>
+
+
+						</p>
+					</div>
+				</div>
+				<div class="form-wrapper">
+		
+				</div>
+			</div>
+			<!-- END SIGN IN -->
+		</div>
+		<!-- END FORM SECTION -->
+		<!-- CONTENT SECTION -->
+		<div class="row content-row">
+			<!-- SIGN IN CONTENT -->
+			<div class="col align-items-center flex-col">
+				<div class="text sign-in">
+					<h2>
+						Welcome
+					</h2>
+	
+				</div>
+				<div class="img sign-in">
+		
+				</div>
+			</div>
+			<!-- END SIGN IN CONTENT -->
+			<!-- SIGN UP CONTENT -->
+			<div class="col align-items-center flex-col">
+				<div class="img sign-up">
+				
+				</div>
+				<div class="text sign-up">
+					<h2>
+						Join with us
+					</h2>
+	
+				</div>
+			</div>
+			<!-- END SIGN UP CONTENT -->
+		</div>
+		<!-- END CONTENT SECTION -->
+	</div>
+</body>
+<script>
+//     let container = document.getElementById('container')
+
+// toggle = () => {
+// 	container.classList.toggle('sign-in')
+// 	container.classList.toggle('sign-up')
+// }
+
+// setTimeout(() => {
+// 	container.classList.add('sign-in')
+// }, 200);
+
+
+
+// document.addEventListener("DOMContentLoaded", () => {
+//   const container = document.getElementById("container");
+
+//   function toggle() {
+//     container.classList.toggle("sign-in");
+//     container.classList.toggle("sign-up");
+//   }
+
+//   // 👇 ADD THESE
+//   document.getElementById("go-signup")?.addEventListener("click", toggle);
+//   document.getElementById("go-login")?.addEventListener("click", toggle);
+
+//   setTimeout(() => {
+//     container.classList.add("sign-in");
+//   }, 200);
+
+//   // signup + login code stays same…
+// });
+
+document.addEventListener("DOMContentLoaded", () => {
+
+  // ================= TOGGLE UI =================
+  const container = document.getElementById("container");
+
+  function toggle() {
+    container.classList.toggle("sign-in");
+    container.classList.toggle("sign-up");
+  }
+
+  document.getElementById("go-signup")?.addEventListener("click", toggle);
+  document.getElementById("go-login")?.addEventListener("click", toggle);
+
+  setTimeout(() => {
+    container.classList.add("sign-in");
+  }, 200);
+
+  // ================= SIGN UP =================
+  const signupBtn = document.getElementById("signup-btn");
+  if (signupBtn) {
+    signupBtn.addEventListener("click", async () => {
+      const name = document.getElementById("signup-name").value;
+      const email = document.getElementById("signup-email").value;
+      const password = document.getElementById("signup-password").value;
+      const confirm = document.getElementById("signup-confirm").value;
+
+      if (!name || !email || !password) {
+        alert("All fields are required");
+        return;
+      }
+
+      if (password !== confirm) {
+        alert("Passwords do not match");
+        return;
+      }
+
+      try {
+        const res = await fetch("/api/auth/signup", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, email, password })
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+          alert(data.message || "Signup failed");
+          return;
+        }
+
+        alert("Signup successful! Please login.");
+        toggle();
+      } catch (err) {
+        console.error(err);
+        alert("Server error");
+      }
+    });
+  }
+
+  // ================= LOGIN =================
+  const loginBtn = document.getElementById("login-btn");
+  if (loginBtn) {
+    loginBtn.addEventListener("click", async () => {
+      const email = document.getElementById("login-email").value;
+      const password = document.getElementById("login-password").value;
+
+      if (!email || !password) {
+        alert("All fields are required");
+        return;
+      }
+
+      try {
+        const res = await fetch("/api/auth/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, password })
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+          alert(data.message || "Login failed");
+          return;
+        }
+
+        alert(`Welcome ${data.name}!`);
+      } catch (err) {
+        console.error(err);
+        alert("Server error");
+      }
+    });
+  }
+
+});
+
+
+</script>
+</html>
